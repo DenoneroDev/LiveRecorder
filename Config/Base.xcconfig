@@ -1,0 +1,2 @@
+// Gemeinsame Einstellungen. Persönliche Werte stehen in Local.xcconfig (nicht im Git).
+#include? "Local.xcconfig"

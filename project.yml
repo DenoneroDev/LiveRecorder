@@ -1,0 +1,87 @@
+name: LiveRecorder
+options:
+  bundleIdPrefix: dev.denonero
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    CODE_SIGN_STYLE: Automatic
+targets:
+  LiveRecorder:
+    type: application
+    platform: iOS
+    sources: [LiveRecorder, Shared, SharedUI]
+    entitlements:
+      path: LiveRecorder/LiveRecorder.entitlements
+      properties:
+        com.apple.developer.devicecheck.appattest-environment: production
+        com.apple.developer.usernotifications.time-sensitive: true
+    info:
+      path: LiveRecorder/Info.plist
+      properties:
+        CFBundleDisplayName: LiveRecorder
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio, fetch, processing]
+        BGTaskSchedulerPermittedIdentifiers:
+          - dev.denonero.liverecorder.refresh
+          - dev.denonero.liverecorder.processing
+        NSMicrophoneUsageDescription: LiveRecorder nimmt dauerhaft Audio auf und speichert es verschlüsselt, signiert und in deiner Google-Drive-Cloud.
+        NSSupportsLiveActivities: true
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.denonero.liverecorder
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - target: LiveRecorderWidgets
+  LiveRecorderWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [LiveRecorderWidgets, SharedUI]
+    info:
+      path: LiveRecorderWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: LiveRecorder
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.denonero.liverecorder.widgets
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+  lrverify:
+    type: tool
+    platform: macOS
+    sources: [Verifier, Shared]
+    settings:
+      base:
+        PRODUCT_NAME: lrverify
+  LiveRecorderTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.denonero.liverecorder.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  LiveRecorder:
+    build:
+      targets:
+        LiveRecorder: all
+        lrverify: all
+    test:
+      targets: [LiveRecorderTests]

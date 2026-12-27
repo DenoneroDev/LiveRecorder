@@ -1,0 +1,24 @@
+build/
+DerivedData/
+xcuserdata/
+.DS_Store
+*.xcuserstate
+# Persönliches / Geheimnisse
+Config/Local.xcconfig
+*.xcconfig.local
+.env*
+*.p12
+*.pem
+*.mobileprovision
+*.p8
+GoogleService-Info.plist
+client_secret*.json
+signing-key*
+# Generiert (xcodegen)
+LiveRecorder.xcodeproj/
+# Export-/Testdaten
+*.caf
+*.levels
+*.sig
+*.ots
+*.zip
