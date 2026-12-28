@@ -77,6 +77,16 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.denonero.liverecorder.tests
         GENERATE_INFOPLIST_FILE: YES
+  LiveRecorderUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: LiveRecorder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.denonero.liverecorder.uitests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   LiveRecorder:
     build:
@@ -84,4 +94,4 @@ schemes:
         LiveRecorder: all
         lrverify: all
     test:
-      targets: [LiveRecorderTests]
+      targets: [LiveRecorderTests, LiveRecorderUITests]

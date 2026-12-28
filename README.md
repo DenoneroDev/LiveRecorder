@@ -4,6 +4,17 @@
 
 iOS-App für verlustfreie Dauer-Aufnahme mit gerichtsfester Beweiskette und automatischem Upload nach Google Drive (Google One).
 
+## Screenshots
+
+<p>
+<img src="docs/screenshots/01-aufnahme.png" width="23%" alt="Aufnahme">
+<img src="docs/screenshots/02-wiedergabe.png" width="23%" alt="Wiedergabe">
+<img src="docs/screenshots/03-beweis.png" width="23%" alt="Beweis">
+<img src="docs/screenshots/04-einstellungen.png" width="23%" alt="Einstellungen">
+</p>
+
+*Aufnahme · Wiedergabe · Beweis · Einstellungen (iOS-Simulator, mit Testaufnahme).*
+
 ## Funktionen
 
 - **Audio:** ALAC (verlustfrei), 48 kHz, 16 Bit, Mono, ohne Sprachverarbeitung (`.measurement`-Modus, kein AGC/Rauschfilter), integriertes Mikrofon fest gewählt. 15-Minuten-Segmente im CAF-Container (nach Absturz rettbar). Ca. 4–5 GB pro Tag.
@@ -23,6 +34,8 @@ iOS-App für verlustfreie Dauer-Aufnahme mit gerichtsfester Beweiskette und auto
 5. Autostart nach Neustart: iOS erlaubt das nicht. Die App warnt per Benachrichtigung (Tipp startet sofort). Zusätzlich Kurzbefehle → Automation → *Ladegerät verbunden* → „LiveRecorder: Aufnahme starten“, „Vor Ausführung nicht fragen“.
 
 ## Prüfen
+
+Die Screenshots erzeugt `xcodebuild -scheme LiveRecorder -destination 'platform=iOS Simulator,name=iPhone 17' test -only-testing:LiveRecorderUITests` (Ausgabe nach `LR_SHOT_DIR`).
 
 ```
 xcodebuild -scheme lrverify -destination 'platform=macOS' build   # Mac-Prüftool
